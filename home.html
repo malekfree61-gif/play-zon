@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Playzon</a>
+    <ul class="nav">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="games.html">Games</a></li>
+    
+        <li><a href="#">Contact us</a></li>
+
+    </ul>
+    <div class="action">
+        <div class="search">
+            <a href=""><i class='bx bx-search'></i></a>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+    <div class="toggleMenu"></div>
+    </header>
+    <!--Home Banner-->
+    <div class="banner">
+        <div class="bg">
+            <div class="content">
+                <h2>A New Home for <br>
+                  Game Lovers</h2>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Autem temporibus.</p>
+                  <a href="" class="btn">Join Now</a>
+            </div>
+            <img src="ezio-auditore-da-firenze-ur-320x480.jpg" alt="">
+        </div>
+    </div>
+    <!--About-->
+    <div class="about">
+        <div class="content">
+            <h2>About Us</h2>
+            <p>We are Team Play Zon, a web gaming website. Our website helps users buy and try games
+                 easily and smoothly. We developed this idea
+                  because we love gaming and our service is great.
+                   We help all users, but this website is only for ages 12 and up.
+                    We do have discounts on games. We are the Play Zon company.</p>
+                    <a href="">Read more</a>
+        </div>
+        <img src="1000054745-removebg-preview.png" alt="">
+    </div>
+    <script>
+        window.addEventListener("scroll", function(){
+            var header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Games Store</title>
+
+<style>
+body{
+    background:#1b2141;
+    font-family:Arial, sans-serif;
+    padding:30px;
+}
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 7px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.5s;
+    z-index: 1000;
+}
+header.sticky{
+    background: #1b2141;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+header .logo{
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    font-size: 2em;
+    font-weight: 700;
+}
+header  .nav{
+display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header ul li{
+    list-style: none;
+    margin: 10px;
+}
+header ul li  a{
+color: #fff;
+text-decoration: none;
+padding: 10px 20px;
+border-radius: 5px;
+}
+header ul li  a:hover{
+    background: #1aeeef;
+    color: #050e2d;
+    box-shadow: 0 0 10px #1aeeef;
+}
+header .action .search{
+    padding: 5px;
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 5px;
+
+}
+header .action .search i{
+    font-size: 1.4rem;
+    margin: 5px;
+    color: #222;
+}
+header .action .search input{
+    outline: none;
+    border: none;
+    font-size: 1em;
+    color: #222;
+}
+.platform-select{
+    text-align:center;
+    margin-bottom:30px;
+    color: white;
+}
+
+.platform-select button{
+    padding:12px 30px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:#1abc9c;
+    color:white;
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.game-card{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+    text-align:center;
+    display:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.game-card:hover{
+    transform:translateY(-6px);
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+    margin-bottom:10px;
+}
+
+.free{background:#2ecc71;}
+.paid{background:#e74c3c;}
+</style>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="logo">Playzon</a>
+    <ul class="nav">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="games.html">Games</a></li>
+    
+        <li><a href="#">Contact us</a></li>
+
+    </ul>
+    <div class="action">
+        <div class="search">
+            <a href=""><i class='bx bx-search'></i></a>
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+    <div class="toggleMenu"></div>
+    </header>
+<br>
+<br>
+<div class="platform-select">
+    <h2>Choose Your Platform</h2>
+    <button onclick="filterGames('pc')">PC</button>
+    <button onclick="filterGames('mobile')">Mobile</button>
+</div>
+
+<div class="games">
+
+    <!-- PC Games -->
+    <div class="game-card" data-platform="pc" onclick="openGame('fifa.html')">
+        <span class="badge paid">PAID</span>
+        <br>
+        <img src="3804c924e9b04f07a58186b9.avif" width="200px">
+        <h3>FIFA 26</h3>
+        <p>Football Game</p>
+    </div>
+
+    <div class="game-card" data-platform="pc" onclick="openGame('gta.html')">
+        <span class="badge paid">PAID</span>
+        <br><br>
+        <img src="apps.45165.13827124301078315.8451c006-d969-493e-b6bd-27c25b136528 (1).384ced70-ed47-4d1e-b466-9388806d5bbe" width="150px">
+        
+        <h3>GTA V</h3>
+        <p>Action Game</p>
+    </div>
+
+    <div class="game-card" data-platform="pc" onclick="openGame('rocket.html')">
+        <span class="badge free">FREE</span>
+        <br><br>
+        <img src="OIP (1).webp" width="150px">
+        <h3>Rocket League</h3>
+        <p>Sports Game</p>
+    </div>
+
+    <!-- Mobile Games -->
+    <div class="game-card" data-platform="mobile" onclick="openGame('freefire.html')">
+        <span class="badge free">FREE</span>
+        <br><br>
+        <img src="OIP (2).webp" width="150px">
+        <h3>Free Fire</h3>
+        <p>Battle Royale</p>
+    </div>
+
+    <div class="game-card" data-platform="mobile" onclick="openGame('pubg.html')">
+        <span class="badge free">FREE</span>
+        <br><br>
+        <img src="OIP (3).webp" width="150px">
+        <h3>PUBG Mobile</h3>
+        <p>Shooting Game</p>
+    </div>
+
+    <div class="game-card" data-platform="mobile" onclick="openGame('cod.html')">
+        <span class="badge free">FREE</span>
+        <br><br>
+        <img src="cod-mobile-cover.jpg" width="150px">
+        <h3>COD Mobile</h3>
+        <p>Action Game</p>
+    </div>
+
+</div>
+
+<script>
+function filterGames(platform){
+    let games = document.querySelectorAll('.game-card');
+    games.forEach(game=>{
+        game.style.display =
+        game.dataset.platform === platform ? 'block' : 'none';
+    });
+}
+
+function openGame(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
